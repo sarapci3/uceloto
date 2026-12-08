@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Loader2, ShoppingBag } from "lucide-react";
+import { CheckCircle2, Cog, Loader2, ShoppingBag } from "lucide-react";
 import type { PartDTO } from "@/lib/types";
 import { computeDiscountPercent, formatPriceTry, cn } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/constants";
@@ -17,6 +17,7 @@ interface PartCardProps {
 export function PartCard({ part }: PartCardProps) {
   const { addToCart, savedVehicle } = useStore();
   const [adding, setAdding] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   const discount = computeDiscountPercent(part.priceTry, part.compareAtPriceTry);
   const inStock = part.stockQty > 0;
@@ -55,13 +56,24 @@ export function PartCard({ part }: PartCardProps) {
         href={`/parcalar/${part.slug}`}
         className="relative aspect-[3/2] w-full overflow-hidden bg-[#F1F2F4]"
       >
-        <Image
-          src={part.imageUrl}
-          alt={part.name}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+        {imgError ? (
+          <div
+            className="flex h-full w-full items-center justify-center bg-[#F1F2F4]"
+            role="img"
+            aria-label={part.name}
+          >
+            <Cog className="h-12 w-12 text-slate-300" />
+          </div>
+        ) : (
+          <Image
+            src={part.imageUrl}
+            alt={part.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            onError={() => setImgError(true)}
+          />
+        )}
 
         {/* Top-left quality/discount pill */}
         <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
