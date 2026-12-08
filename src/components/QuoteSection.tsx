@@ -319,7 +319,7 @@ export function QuoteSection({ brands }: QuoteSectionProps) {
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="0555 555 55 55"
+                          placeholder="0534 686 70 29"
                           className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none"
                         />
                       </div>
