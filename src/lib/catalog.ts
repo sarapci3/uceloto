@@ -27,6 +27,7 @@ import type {
   VehicleModelDTO,
 } from "./types";
 import { normalizeOem } from "./utils";
+import { unstable_cache } from "next/cache";
 
 const TR_FOLD_FROM = "ışğüöçâîû";
 const TR_FOLD_TO = "isguocaiu";
@@ -50,7 +51,7 @@ function folded(column: SQL | unknown): SQL {
   return sql`translate(lower(replace(${column}, 'İ', 'i')), 'ışğüöçâîû', 'isguocaiu')`;
 }
 
-export async function getAllBrandsWithCounts(): Promise<VehicleBrandDTO[]> {
+async function getAllBrandsWithCountsUncached(): Promise<VehicleBrandDTO[]> {
   await ensureDatabaseReady();
   const brandRows = await db
     .select()
@@ -83,7 +84,7 @@ export async function getAllBrandsWithCounts(): Promise<VehicleBrandDTO[]> {
   }));
 }
 
-export async function getModelsByBrandSlugOrId(
+async function getModelsByBrandSlugOrIdUncached(
   brandSlug?: string,
   brandId?: number
 ): Promise<VehicleModelDTO[]> {
@@ -111,7 +112,7 @@ export async function getModelsByBrandSlugOrId(
   }));
 }
 
-export async function getAllCategoriesWithCounts(): Promise<CategoryDTO[]> {
+async function getAllCategoriesWithCountsUncached(): Promise<CategoryDTO[]> {
   await ensureDatabaseReady();
   const catRows = await db
     .select()
@@ -134,7 +135,7 @@ export async function getAllCategoriesWithCounts(): Promise<CategoryDTO[]> {
   }));
 }
 
-export async function getDistinctManufacturers(): Promise<
+async function getDistinctManufacturersUncached(): Promise<
   { name: string; count: number }[]
 > {
   await ensureDatabaseReady();
@@ -226,7 +227,7 @@ async function hydrateParts(
   }));
 }
 
-export async function searchParts(filters: PartSearchFilters): Promise<{
+async function searchPartsUncached(filters: PartSearchFilters): Promise<{
   items: PartDTO[];
   total: number;
   page: number;
@@ -363,7 +364,7 @@ export async function searchParts(filters: PartSearchFilters): Promise<{
   };
 }
 
-export async function getPartBySlug(slug: string): Promise<PartDTO | null> {
+async function getPartBySlugUncached(slug: string): Promise<PartDTO | null> {
   await ensureDatabaseReady();
   const rows = await db
     .select({
@@ -385,7 +386,16 @@ export async function getRelatedParts(
   part: PartDTO,
   limit = 4
 ): Promise<PartDTO[]> {
-  await ensureDatabaseReady();
+  return getRelatedPartsCached(part.categoryId, part.id, limit);
+}
+
+const getRelatedPartsCached = unstable_cache(
+  async (
+    categoryId: number,
+    excludePartId: number,
+    limit: number
+  ): Promise<PartDTO[]> => {
+    await ensureDatabaseReady();
   const rows = await db
     .select({
       part: parts,
@@ -396,17 +406,20 @@ export async function getRelatedParts(
     .innerJoin(categories, eq(parts.categoryId, categories.id))
     .where(
       and(
-        eq(parts.categoryId, part.categoryId),
-        sql`${parts.id} != ${part.id}`
+        eq(parts.categoryId, categoryId),
+        sql`${parts.id} != ${excludePartId}`
       )
     )
     .orderBy(desc(parts.isFeatured), desc(parts.stockQty))
     .limit(limit);
 
-  return hydrateParts(rows);
-}
+    return hydrateParts(rows);
+  },
+  ["catalog-related"],
+  { revalidate: 300, tags: ["catalog"] }
+);
 
-export async function getCatalogStats(): Promise<{
+async function getCatalogStatsUncached(): Promise<{
   totalParts: number;
   totalBrands: number;
   totalModels: number;
@@ -431,3 +444,51 @@ export async function getCatalogStats(): Promise<{
     totalInStockUnits: pRes[0]?.units ?? 0,
   };
 }
+
+/*
+ * Önbellekli herkese açık API.
+ * Katalog verisi nadiren değişir; tekrar eden ziyaretlerde veritabanına
+ * gitmeden Data Cache'ten servis edilir. Yönetim paneli veya sipariş ile
+ * veri değiştiğinde ilgili route'lar revalidateTag("catalog") çağırır.
+ */
+export const getAllBrandsWithCounts = unstable_cache(
+  getAllBrandsWithCountsUncached,
+  ["catalog-brands"],
+  { revalidate: 300, tags: ["catalog"] }
+);
+
+export const getModelsByBrandSlugOrId = unstable_cache(
+  getModelsByBrandSlugOrIdUncached,
+  ["catalog-models"],
+  { revalidate: 300, tags: ["catalog"] }
+);
+
+export const getAllCategoriesWithCounts = unstable_cache(
+  getAllCategoriesWithCountsUncached,
+  ["catalog-categories"],
+  { revalidate: 300, tags: ["catalog"] }
+);
+
+export const getDistinctManufacturers = unstable_cache(
+  getDistinctManufacturersUncached,
+  ["catalog-manufacturers"],
+  { revalidate: 300, tags: ["catalog"] }
+);
+
+export const searchParts = unstable_cache(
+  searchPartsUncached,
+  ["catalog-search"],
+  { revalidate: 120, tags: ["catalog"] }
+);
+
+export const getPartBySlug = unstable_cache(
+  getPartBySlugUncached,
+  ["catalog-part"],
+  { revalidate: 120, tags: ["catalog"] }
+);
+
+export const getCatalogStats = unstable_cache(
+  getCatalogStatsUncached,
+  ["catalog-stats"],
+  { revalidate: 300, tags: ["catalog"] }
+);

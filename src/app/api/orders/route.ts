@@ -11,6 +11,7 @@ import {
   isValidCartSessionId,
 } from "@/lib/auth";
 import { PAYMENT_METHODS, canPayWith } from "@/lib/payments";
+import { revalidateTag } from "next/cache";
 import { MAX_CART_LINES, MAX_ITEM_QUANTITY, quantityLimit } from "@/lib/cart-policy";
 import { SITE } from "@/lib/constants";
 import { generateCode } from "@/lib/utils";
@@ -337,6 +338,7 @@ export async function POST(request: NextRequest) {
       };
     });
 
+    revalidateTag("catalog", "max");
     const response = NextResponse.json(result, { status: 201 });
     if (sessionId) {
       response.cookies.set(CART_COOKIE_NAME, sessionId, {

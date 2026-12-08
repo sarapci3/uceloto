@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { categories, partFitments, parts, vehicleModels } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { searchParts } from "@/lib/catalog";
+import { revalidateTag } from "next/cache";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { normalizeOem, slugifyTr } from "@/lib/utils";
 import type { PartSearchFilters } from "@/lib/types";
@@ -175,6 +176,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    revalidateTag("catalog", "max");
     return NextResponse.json({ part: created }, { status: 201 });
   } catch (error: unknown) {
     const pgErr = error as { code?: string; cause?: { code?: string } };

@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { parts } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { getPartBySlug } from "@/lib/catalog";
+import { revalidateTag } from "next/cache";
 import { isAdminAuthenticated } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -98,6 +99,7 @@ export async function PATCH(
     if (!updated) {
       return NextResponse.json({ error: "Parça bulunamadı." }, { status: 404 });
     }
+    revalidateTag("catalog", "max");
     return NextResponse.json({ part: updated });
   } catch (error) {
     console.error("PATCH /api/parts/[id] error:", error);
@@ -132,6 +134,7 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: "Parça bulunamadı." }, { status: 404 });
     }
+    revalidateTag("catalog", "max");
     return NextResponse.json({ ok: true, id: deleted.id });
   } catch (error) {
     console.error("DELETE /api/parts/[id] error:", error);
