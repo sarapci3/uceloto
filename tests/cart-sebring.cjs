@@ -91,7 +91,7 @@ async function check(browser, products, mobile) {
     assert.equal(await page.getByRole('button',{name:'Mağazada Ödeme'}).count(),0);
     await page.getByRole('button',{name:/Maslak Mağaza/}).click();
     await page.getByPlaceholder('Adınız Soyadınız').fill(name);
-    await page.getByPlaceholder('0555 555 55 55').fill('0555 000 00 00');
+    await page.getByPlaceholder('0534 686 70 29').fill('0534 686 70 29');
     const submitted=page.waitForResponse(r=>r.url()===base+'/api/orders' && r.request().method()==='POST');
     await page.getByRole('button',{name:/Siparişi Onayla/}).click();
     const res=await submitted; assert.equal(res.status(),201);
@@ -127,7 +127,7 @@ async function check(browser, products, mobile) {
     const {items,total}=await request('/api/parts?brand=chrysler&model=sebring&limit=3');
     assert.ok(total>100 && items.length===3); assert.ok(items.every(p=>p.stockQty===0), 'Use this smoke test only with the initial local special-order catalogue');
     for(const [deliveryMethod,paymentMethod] of [['cargo','card_on_delivery'],['store_pickup','card_on_delivery'],['moto_courier','store_payment']]){
-      const res=await fetch(base+'/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({customerName:'Test',phone:'05550000000',deliveryMethod,paymentMethod,items:[{partId:items[0].id,quantity:1}],address:'Ödeme kuralı testi'})});
+      const res=await fetch(base+'/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({customerName:'Test',phone:'05346867029',deliveryMethod,paymentMethod,items:[{partId:items[0].id,quantity:1}],address:'Ödeme kuralı testi'})});
       assert.equal(res.status,400);
     }
     browser=await chromium.launch({headless:true});
