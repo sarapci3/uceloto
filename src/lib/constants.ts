@@ -1,6 +1,6 @@
 export const SITE = {
   companyName: "Üçel Oto",
-  domain: "Yedek Parça",
+  domain: "uceloto.com",
   url: "https://uceloto.com",
   email: "bilgi@uceloto.com",
   phoneDisplay: "0534 686 70 29",
