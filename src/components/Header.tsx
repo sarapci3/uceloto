@@ -73,7 +73,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-4 shrink-0">
             <span className="text-emerald-400 font-medium whitespace-nowrap">
-              Tüm Parçalarda Piyasa Fiyatının %20 Altı · 81 İle Aynı Gün Kargo
+              Tüm Parçalarda %20 İndirim · 81 İle Aynı Gün Kargo
             </span>
             <span className="text-white/20">|</span>
             <Link
