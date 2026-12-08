@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { db, pool } from "./index";
 import { parts } from "./schema";
 import { SEED_PART_COUNT, seedDatabase } from "./seed";
+import { ensureSchema } from "./ensure-schema";
 import { ensureSearchInfrastructure } from "./search-index";
 
 /**
@@ -26,6 +27,9 @@ async function run(): Promise<void> {
     // Aynı anda birden fazla süreç tohumlama yapmasın.
     await client.query("select pg_advisory_lock($1)", [LOCK_ID]);
 
+    // Önce tablolar (yeni veritabanında terminal komutu gerekmez),
+    // sonra arama altyapısı ve katalog verisi.
+    await ensureSchema();
     await ensureSearchInfrastructure();
 
     const res = await db
