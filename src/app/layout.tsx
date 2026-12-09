@@ -64,12 +64,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <QuickSearchModal />
           <FloatingContact />
         </StoreProvider>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MXV6WGKW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+        <Script
+  src="https://www.googletagmanager.com/gtm.js?id=GTM-MXV6WGKW"
+  strategy="afterInteractive"
+/>
+<Script id="google-tag-init" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-MXV6WGKW');
+  `}
+</Script>
       </body>
     </html>
   );
