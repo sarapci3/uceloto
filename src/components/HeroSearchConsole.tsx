@@ -182,8 +182,7 @@ export function HeroSearchConsole({
     if (categorySlug) params.set("category", categorySlug);
 
     const qs = params.toString();
-    router.push(qs ? `/parcalar?${qs}` : "/parcalar");
-  };
+window.location.assign(qs ? `/parcalar?${qs}` : "/parcalar");  };
 
   const handleOemSubmit = (e: React.FormEvent) => {
     e.preventDefault();
