@@ -9,6 +9,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { QuickSearchModal } from "@/components/QuickSearchModal";
 import { FloatingContact } from "@/components/FloatingContact";
 import { SITE } from "@/lib/constants";
+import Script from "next/script";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
@@ -63,6 +64,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <QuickSearchModal />
           <FloatingContact />
         </StoreProvider>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MXV6WGKW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
       </body>
     </html>
   );
