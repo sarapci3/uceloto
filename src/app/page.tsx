@@ -37,7 +37,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="flex flex-col">
+    <div className="flex w-full min-w-0 flex-col">
       {/* 1. OBSIDIAN HERO WITH INSTANT SPARE PART QUERY ENGINE */}
       <section className="relative overflow-hidden bg-[#090B0F] text-white">
         {/* Background studio image */}
@@ -54,22 +54,19 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#090B0F]/95 via-transparent to-[#090B0F]/45" />
           <div className="absolute inset-0 bg-engineering-grid opacity-45" />
         </div>
-
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-5 pb-11 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
           {/* Top headline block */}
           <div className="max-w-3xl">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-[#DC2626] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-red-900/30">
                 <BadgePercent className="h-3.5 w-3.5" />
-                Tüm parçalarda piyasa fiyatının %20 altı
+                Tüm parçalarda %20 İndirim
               </span>
             </div>
-
             <h1 className="mt-3 sm:mt-4 text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
               Aradığınız Yedek Parçayı{" "}
               <span className="text-[#DC2626]">Saniyeler İçinde</span> Sorgulayın.
             </h1>
-
             <p className="mt-3.5 sm:mt-4 max-w-2xl text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed">
               <strong className="text-white font-semibold">Üçel Oto</strong>{" "}
               güvencesiyle tüm marka ve model araçlar için %100 şasi uyumlu
@@ -77,12 +74,10 @@ export default async function HomePage() {
               mağazamızdan hemen teslim.
             </p>
           </div>
-
           {/* Instant Query Console (Above the Fold!) */}
           <div className="mt-5 sm:mt-6">
             <HeroSearchConsole brands={brands} categories={categories} />
           </div>
-
           {/* Subtle direct contact line below query box */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -169,10 +164,10 @@ export default async function HomePage() {
         totalCatalogParts={stats.totalParts}
       />
 
-      {/* 4. 2026 STUDIO BENTO CATEGORY SHOWCASE */}
-      <section className="mx-auto max-w-7xl w-full px-4 sm:px-6 pb-14 sm:pb-18">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-          <div>
+      {/* 4. ANA YEDEK PARÇA GRUPLARI */}
+      <section className="mx-auto box-border w-full min-w-0 max-w-7xl px-4 pb-14 sm:px-6 sm:pb-18">
+        <div className="mb-7 flex min-w-0 flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="min-w-0">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626]">
               Kategoriye Göre Ara
             </p>
@@ -180,41 +175,42 @@ export default async function HomePage() {
               Ana Yedek Parça Grupları
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md">
+          <p className="min-w-0 max-w-md text-xs text-slate-500 sm:text-sm">
             Brembo, Bosch, Mann-Filter, Mahle, Continental, Sachs, Hella ve
             Valeo gibi dünya devi üreticilerin garantili ürünleri.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid w-full min-w-0 grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               href={`/parcalar?category=${encodeURIComponent(cat.slug)}`}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#DC2626]/50 hover:shadow-[0_12px_28px_rgba(9,11,15,0.07)]"
+              className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#DC2626]/50 hover:shadow-[0_12px_28px_rgba(9,11,15,0.07)]"
             >
               <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#F1F2F4]">
                 <Image
                   src={cat.imageUrl}
                   alt={cat.name}
                   fill
-                  sizes="(max-width: 640px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="object-contain transition-transform duration-300 lg:object-cover lg:group-hover:scale-105"
                 />
                 <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-xs transition group-hover:bg-[#DC2626] group-hover:text-white">
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <div className="p-3.5 sm:p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm sm:text-[15px] font-extrabold text-slate-950 group-hover:text-[#DC2626] transition-colors truncate">
+
+              <div className="min-w-0 p-2.5 sm:p-4">
+                <div className="flex min-w-0 items-start justify-between gap-2 lg:items-center">
+                  <h3 className="min-w-0 flex-1 text-sm font-extrabold text-slate-950 transition-colors [overflow-wrap:anywhere] group-hover:text-[#DC2626] sm:text-[15px] lg:truncate">
                     {cat.name}
                   </h3>
-                  <span className="font-mono text-[11px] font-semibold text-slate-400 shrink-0">
+                  <span className="shrink-0 font-mono text-[11px] font-semibold text-slate-400">
                     {cat.partCount ?? 0}
                   </span>
                 </div>
-                <p className="mt-1 line-clamp-2 text-[11.5px] sm:text-xs text-slate-500 leading-relaxed">
+                <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-slate-500 [overflow-wrap:anywhere] sm:text-xs">
                   {cat.description}
                 </p>
               </div>
@@ -257,7 +253,6 @@ export default async function HomePage() {
                 </span>
               </div>
             </div>
-
             {/* Address & Direct Access */}
             <div className="lg:col-span-6 space-y-5">
               <div>
@@ -274,7 +269,6 @@ export default async function HomePage() {
                   verin.
                 </p>
               </div>
-
               <div className="space-y-3">
                 <div className="rounded-2xl border border-slate-200 bg-white p-4 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
@@ -310,6 +304,7 @@ export default async function HomePage() {
                       </a>
                     </div>
                   </div>
+
                   <div className="rounded-2xl border border-slate-200 bg-white p-4 flex items-center gap-3">
                     <Clock className="h-5 w-5 text-slate-500 shrink-0" />
                     <div className="min-w-0">
